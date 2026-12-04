@@ -1,0 +1,171 @@
+namespace = historical_agitators
+
+
+historical_agitators.13 = { #Dabrowski
+	type = country_event
+	placement = scope:dabrowski_state
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:historic_agitator_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = historical_agitators.13.t
+	desc = historical_agitators.13.d
+	flavor = historical_agitators.13.f
+
+	duration = 3
+
+	dlc = dlc004
+
+	trigger = {
+		# triggered by on_action - historical_agitators_yearly_events
+		OR = {
+			has_dlc_feature = voice_of_the_people_content
+			has_dlc_feature = ip5_content
+		}
+		empty_agitator_slots >= 1
+		any_scope_state = {
+			state_region = s:STATE_VOLHYNIA
+		}
+		game_date > 1862.1.1
+		game_date < 1896.1.1
+		NOT = { is_template_used = rus_jaroslaw_dabrowski_character_template }
+		NOT = { has_law_or_variant = law_type:law_council_republic }
+	}
+
+	immediate = {
+		create_character = {
+			template = rus_jaroslaw_dabrowski_character_template
+			save_scope_as = historic_agitator_scope
+			on_created = {
+				set_temporary_event_immortality = { DURATION = 3 }
+			}
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_VOLHYNIA
+			}
+			save_scope_as = dabrowski_state
+		}
+		if = {
+			limit = {
+				exists = c:POL
+				OR = {
+					this = c:POL
+					any_subject_or_below = {
+						c:POL ?= this
+					}
+				}
+			}
+			c:POL = {
+				save_scope_as = poland_scope
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:PLC
+				OR = {
+					this = c:PLC
+					any_subject_or_below = {
+						c:PLC ?= this
+					}
+				}
+			}
+			c:PLC = {
+				save_scope_as = poland_scope
+			}
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:historic_agitator_scope }
+	}
+
+	option = {
+		name = historical_agitators.13.a
+		custom_tooltip = {
+			text = jaroslaw_in_prison_tt
+			revoke_temporary_event_immortality = { CHARACTER = scope:historic_agitator_scope }
+			scope:historic_agitator_scope = {
+				retire_character = yes
+			}
+		}
+
+	}
+	option = {
+		name = historical_agitators.13.b
+		default_option = yes
+		if = { # if the player has ip5 and the country has access to the Siberian Exile Pool, Dabrowski goes to Siberia
+			limit = {
+				has_dlc_feature = regional_exile_pools
+				ROOT = { has_regional_exile_pool_access = siberian_exile_pool }
+			}
+			scope:historic_agitator_scope = {
+				custom_tooltip = {
+					text = historic_agitator_to_siberia_10_tt
+					exile_character_with_martyrdom_to_pool = {
+							EXILE_POOL = siberian_exile_pool
+							YEARS = 10
+					}
+				}
+			}
+		}
+		else = { # otherwise, Dabrowski gets exiled
+			scope:historic_agitator_scope = {
+				exile_character_with_martyrdom = yes
+			}
+		}
+	}
+	option = {
+		name = historical_agitators.13.c
+		trigger = {
+			OR = {
+				AND = {
+					exists = c:POL
+					OR = {
+						this = c:POL
+						any_subject_or_below = {
+							c:POL ?= this
+						}
+					}
+				}
+				AND = {
+					exists = c:PLC
+					OR = {
+						this = c:PLC
+						any_subject_or_below = {
+							c:PLC ?= this
+						}
+					}
+				}
+			}
+		}
+		scope:historic_agitator_scope = {
+			custom_tooltip = {
+				text = dabrowski_to_poland_tt
+				if = {
+					limit = {
+						exists = scope:poland_scope
+						NOT = { owner = scope:poland_scope }
+					}
+					transfer_character = scope:poland_scope
+				}
+			}
+		}
+		every_scope_state = {
+			limit = {
+				state_region = {
+					is_homeland = cu:polish
+				}
+			}
+			add_radicals_in_state = {
+				value = small_radicals
+				culture = cu:polish
+			}
+		}
+	}
+}
