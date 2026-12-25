@@ -46,7 +46,7 @@ INJECT:law_mass_conscription = {
 #Government dividend efficiency buffed from 40 to 70% (Inject is additive, it's not wrong) -Akiko
 INJECT:law_command_economy = {
 	modifier = {
-		country_government_dividends_efficiency_add = 0.3
+		country_government_dividends_efficiency_add = 0.2
 	}
 }
 
