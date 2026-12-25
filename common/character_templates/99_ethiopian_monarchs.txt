@@ -7,13 +7,13 @@
 	birth_date = 1818.6.1
 	culture = cu:amhara
 	religion = rel:oriental_orthodox
-	interest_group = ig_landowners
+	interest_group = ig_armed_forces
 	ideology = ideology_jingoist_leader
 	home_region = STATE_GONDER
 	traits = {
-		innovative
+		cruel
 		experienced_offensive_planner
-		traditionalist_commander
+		direct
 	}
 	on_created = {
 		set_variable = is_married
