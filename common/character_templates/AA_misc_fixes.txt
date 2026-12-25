@@ -208,3 +208,25 @@ Ignacy_Rzecki = {
 		brave
     }
 }
+
+### Magical mystics
+
+REPLACE:RUS_grigoriy_rasputin = { # Grigoriy Rasputin, spawned by rasputin.1
+    first_name = Grigoriy
+    last_name = Rasputin
+    dna = dna_rasputin
+    historical = yes
+    birth_date = 1869.1.21
+    role = character_role_notable
+    home_region = STATE_TOBOLSK
+    culture = cu:russian
+    interest_group = ig_rural_folk # very much at odds with the church establishment
+    ideology = ideology_traditionalist # not perfect either
+    traits = {
+        charismatic
+		firebrand
+        hedonist
+        grifter
+		psychological_affliction
+    }
+}
