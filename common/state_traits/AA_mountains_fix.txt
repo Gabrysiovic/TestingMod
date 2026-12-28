@@ -1,31 +1,27 @@
-﻿REPLACE:state_trait_sierra_madre_occidental = {
-	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+﻿INJECT:state_trait_sierra_madre_occidental = {
 	modifier = {
-		state_construction_mult = -0.05
-		state_infrastructure_mult = -0.05
+		state_construction_mult = 0.05
+		state_infrastructure_mult = 0.05
 	}
 }
 
-REPLACE:state_trait_sierra_madre_oriental = {
-	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+INJECT:state_trait_sierra_madre_oriental = {
 	modifier = {
-		state_construction_mult = -0.05
-		state_infrastructure_mult = -0.05
+		state_construction_mult = 0.05
+		state_infrastructure_mult = 0.05
 	}
 }
 
-REPLACE:state_trait_central_american_cordilleras = {
-	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+INJECT:state_trait_central_american_cordilleras = {
 	modifier = {
-		state_construction_mult = -0.05
-		state_infrastructure_mult = -0.05
+		state_construction_mult = 0.05
+		state_infrastructure_mult = 0.05
 	}
 }
 
-REPLACE:state_trait_andes = {
-	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+INJECT:state_trait_andes = {
 	modifier = {
-		state_construction_mult = -0.05
-		state_infrastructure_mult = -0.05
+		state_construction_mult = 0.05
+		state_infrastructure_mult = 0.05
 	}
 }
